@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            /* Optional: Add a pinkish background image or color like the photo */
+            background-color: #ffe6e6;
+            background-image: radial-gradient(#ffccd5 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            position: relative;
+            height: 60px; /* Gives space for buttons */
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4b6e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 75, 110, 0.4);
+            margin-right: 20px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            background-color: #ff335a;
+        }
+
+        #noBtn {
+            background-color: #f1f1f1;
+            color: #333;
+            /* Initially positioned relatively, but JS will make it absolute */
+            position: relative; 
+        }
+        
+        /* Message that appears after clicking Yes */
+        #success-message {
+            display: none;
+            margin-top: 20px;
+            color: #ff4b6e;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>RAVIKIRAN REDDY,<br>will you be my Valentine? 💗💗</h1>
+        <p>Choose wisely. (The "No" button is... shy.)</p>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="acceptLove()">YES</button>
+            <button id="noBtn" onmouseover="moveButton()">Please no 😖</button>
+        </div>
+
+        <div id="success-message">
+            Yay! See you on the 14th! 💖🥰
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const successMsg = document.getElementById('success-message');
+        const btnGroup = document.querySelector('.btn-group');
+
+        function moveButton() {
+            // Calculate random positions within the visible window
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 100);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100);
+
+            // Apply the new position
+            noBtn.style.position = 'fixed'; // Changes from relative to fixed so it can go anywhere
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function acceptLove() {
+            // Hide the buttons and show the success message
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+            successMsg.style.display = 'block';
+            
+            // Optional: Trigger a confetti effect (simple version)
+            document.body.style.backgroundColor = "#ffcce0";
+            createHearts();
+        }
+
+        // Simple floating heart animation for the "Yes" click
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = '2rem';
+            heart.style.transition = 'all 2s ease';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.top = '-10vh';
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+
+            // Create hearts for 2 seconds
+            let interval = setInterval(createHearts, 100);
+            setTimeout(() => clearInterval(interval), 2000); 
+        }
+    </script>
+</body>
+</html>
